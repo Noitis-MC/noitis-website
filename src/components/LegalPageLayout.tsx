@@ -31,7 +31,7 @@ export function LegalPageLayout({ page, content }: { page: LegalPageKey; content
                 <p className="legal-toc__title">{tocLabel[language]}</p>
                 <ol>
                   {content.sections.map((section, index) => (
-                    <li key={section.heading}><a href={`#section-${index + 1}`}>{section.heading.replace(/^\d+\.\s*/, '')}</a></li>
+                    <li key={section.heading}><a href={`#section-${index + 1}`}>{section.heading}</a></li>
                   ))}
                 </ol>
               </nav>
@@ -39,7 +39,7 @@ export function LegalPageLayout({ page, content }: { page: LegalPageKey; content
             <div className="legal-body">
               {content.sections.map((section, index) => (
                 <section className="legal-section" id={`section-${index + 1}`} key={section.heading}>
-                  <h2>{section.heading}</h2>
+                  <h2><span className="legal-number" aria-hidden="true">{index + 1}</span>{section.heading}</h2>
                   {section.body}
                 </section>
               ))}

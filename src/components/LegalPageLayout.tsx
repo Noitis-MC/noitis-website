@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import type { LegalPageCopy } from '../i18n/legalContent'
+import type { LegalPageCopy } from '../content/legalContent'
 import { useLanguage } from '../i18n/LanguageContext'
 import { SiteLayout } from './SiteChrome'
 

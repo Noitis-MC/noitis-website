@@ -66,6 +66,46 @@ Noitis began with a builder's question: where are people and businesses still ac
 
 This repository publishes the official Noitis company website. The site presents Noitis, its product family, its principles, and its public legal information. It is intentionally static-first and does not operate a customer account system, payment service, contact-form backend, or customer database. Production may use privacy-first Cloudflare Web Analytics for owner-only aggregate page-view/performance visibility; no public visitor counter is rendered.
 
+## Project structure
+
+```text
+noitis-website/
+├── *.html                 One entry file per public page (Vite needs these at the root to keep clean URLs)
+├── src/
+│   ├── entries/           The script each HTML page loads (home, company, product, legal pages)
+│   ├── pages/             One React component per page type
+│   ├── components/        Shared UI: header and footer, logo mark, language switcher, legal layout
+│   ├── content/           All site text in English and Greek, plus the product catalogue
+│   ├── i18n/              Language selection and persistence
+│   ├── lib/               Small helpers (safe browser storage)
+│   ├── assets/brand/      Product logos bundled into the site
+│   └── styles/            Design tokens, page layouts and accessibility styles (index.css loads them all)
+├── public/                Files served as they are: favicon, touch icon, manifest, robots, sitemap, social image
+├── scripts/
+│   ├── build/             Generates sitemap and robots, prepares local environment files
+│   └── checks/            Content, link, quality and browser checks used by CI
+├── docs/
+│   ├── architecture/      System overview
+│   ├── content/           Product catalogue rules
+│   ├── decisions/         Architecture decision records
+│   ├── engineering/       Engineering standard, frontend architecture, browser compatibility
+│   ├── legal/             Privacy, terms and trademark policy
+│   ├── operations/        Production and hosting
+│   └── ROADMAP.md         Lifecycle record
+├── brand/                 Source brand files that are not shipped (app icon, previous logos)
+└── .github/               CI, deployment and ownership rules
+```
+
+Where to change things:
+
+| To change | Edit |
+|---|---|
+| Any text on the site | `src/content/` (English and Greek live side by side) |
+| Products, links and logos | `src/content/productCatalog.ts` and `src/assets/brand/products/` |
+| Colours and spacing | the tokens at the top of `src/styles/site.css` |
+| Page titles and search descriptions | the matching `*.html` file at the root |
+| Header, footer and theme | `src/components/SiteChrome.tsx` |
+
 ## Contact
 
 For company, product, privacy, legal, or brand enquiries:
@@ -74,9 +114,9 @@ For company, product, privacy, legal, or brand enquiries:
 
 ## Legal
 
-- [Privacy](./PRIVACY.md)
-- [Terms](./TERMS.md)
-- [Trademark](./TRADEMARK.md)
+- [Privacy](./docs/legal/PRIVACY.md)
+- [Terms](./docs/legal/TERMS.md)
+- [Trademark](./docs/legal/TRADEMARK.md)
 - [License](./LICENSE)
 
 Noitis™ and the Noitis product names, logos, and brand assets are protected under the repository's license and trademark terms. All rights are reserved except where an explicit written permission states otherwise.

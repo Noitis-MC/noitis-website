@@ -12,7 +12,7 @@ Company copy, product descriptions, pricing references, legal/privacy/trademark 
 
 - do not invent or imply unverified facts;
 - distinguish current capability from roadmap work;
-- keep `src/productCatalog.ts` and `docs/content/PRODUCT_CATALOG.md` aligned;
+- keep `src/content/productCatalog.ts` and `docs/content/PRODUCT_CATALOG.md` aligned;
 - update stale claims when verified product behavior changes;
 - do not use `®` unless registration supports it.
 

@@ -2,7 +2,7 @@
 
 **Last reviewed: September 2026**
 
-This document explains the public company-site catalogue in `src/productCatalog.ts`. Product repositories remain authoritative for implementation; this website owns the reviewed public summaries and the static product landing pages.
+This document explains the public company-site catalogue in `src/content/productCatalog.ts`. Product repositories remain authoritative for implementation; this website owns the reviewed public summaries and the static product landing pages.
 
 ## Current public status
 
@@ -39,7 +39,7 @@ Change public catalogue or landing-page text when a product's verified implement
 When a product change requires a catalogue update:
 
 1. inspect the product repository that is authoritative for the claim;
-2. update this document, `src/productCatalog.ts`, and the corresponding landing-page copy together;
+2. update this document, `src/content/productCatalog.ts`, and the corresponding landing-page copy together;
 3. keep operational application links unpublished until their environment is explicitly approved;
 4. run `npm run check` and the browser smoke gate;
 5. verify that no local/private development URL leaked into production output.

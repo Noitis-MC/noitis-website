@@ -26,13 +26,13 @@ The website intentionally has **no application API, operational database, wareho
 
 ## Public product authority
 
-`src/productCatalog.ts` is the website-owned public summary of the Noitis product family. Product repositories remain authoritative for implementation details. Public product/pricing URLs are environment configuration and are omitted when no real public destination exists.
+`src/content/productCatalog.ts` is the website-owned public summary of the Noitis product family. Product repositories remain authoritative for implementation details. Public product/pricing URLs are environment configuration and are omitted when no real public destination exists.
 
 Local product destinations are generated into ignored `.env.development.local`, which Vite loads only in development mode. `npm run check` rejects production output containing local development destinations.
 
 ## Publication metadata
 
-`vite.config.ts` injects the configured publication base URL into canonical/Open Graph/Twitter metadata. `scripts/generate-publication-files.mjs` creates `sitemap.xml` and `robots.txt` for the same publication address.
+`vite.config.ts` injects the configured publication base URL into canonical/Open Graph/Twitter metadata. `scripts/build/generate-publication-files.mjs` creates `sitemap.xml` and `robots.txt` for the same publication address.
 
 The canonical production address is `https://noitis.gr/`. The GitHub Pages project URL and `https://www.noitis.gr/` are treated as alternate entry points that must resolve to the canonical apex domain. DNS, TLS, redirect, and live acceptance checks are part of the release contract.
 

@@ -2,9 +2,9 @@
 * @ChMatthaios
 
 # Publication and legal surfaces require explicit owner review.
-/PRIVACY.md @ChMatthaios
-/TERMS.md @ChMatthaios
-/TRADEMARK.md @ChMatthaios
+/docs/legal/PRIVACY.md @ChMatthaios
+/docs/legal/TERMS.md @ChMatthaios
+/docs/legal/TRADEMARK.md @ChMatthaios
 /privacy.html @ChMatthaios
 /terms.html @ChMatthaios
 /trademark.html @ChMatthaios

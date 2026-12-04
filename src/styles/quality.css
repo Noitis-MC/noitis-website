@@ -7,13 +7,13 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .product-card:hover { transform: none; }
+  .product-card:hover, .hero-panel__item:hover, .button:hover { transform: none; }
+  .fade-in { animation: none; }
 }
 
 @media (forced-colors: active) {
-  .button, .icon-button, .language-switcher, .product-card, .directory-item, .feature { border: 1px solid CanvasText; }
-  .blend-logo { mix-blend-mode: normal; }
-  .site-header::after { display: none; }
+  .button, .icon-button, .language-switcher, .pill-group, .product-card, .product-detail, .story-card, .hero-panel, .directory-item, .chapter, .feature, .info-card { border: 1px solid CanvasText; }
+  .pill-group button:is([aria-pressed='true'], [aria-selected='true']), .stepper button[aria-pressed='true'], .product-card.is-selected { outline: 2px solid Highlight; }
 }
 
 /* Older engines without :has() keep a visible focus ring on the card link itself. */
@@ -24,7 +24,6 @@
 @media print {
   .site-header, .site-footer, .skip-link, .legal-toc, .actions, .cta-band .button { display: none !important; }
   body, .site-shell { background: #FFFFFF; color: #000000; }
-  .blend-logo { mix-blend-mode: normal; }
   a { color: inherit; }
   .legal-layout { display: block; }
 }

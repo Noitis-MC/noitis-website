@@ -5,8 +5,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0B1020",
-  "theme_color": "#0B1020",
+  "background_color": "#F7F8FB",
+  "theme_color": "#0B1F3A",
   "icons": [
     {
       "src": "./noitis-mark.svg",

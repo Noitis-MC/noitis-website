@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <script>/* Apply the saved theme before first paint to avoid a light flash for dark-mode visitors. */try{var t=localStorage.getItem("noitis-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#0B1020" />
-    <meta name="description" content="Noitis builds focused software for real problems in business, technology, personal finance, and everyday family coordination." />
+    <meta name="theme-color" content="#F7F8FB" />
+    <meta name="description" content="Noitis builds focused software for everyday problems in business, technology, personal finance and family life." />
     <meta name="robots" content="index,follow" />
     <meta name="author" content="Noitis" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -13,19 +13,19 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Noitis" />
     <link rel="canonical" href="%NOITIS_SITE_URL%" />
-    <link rel="icon" type="image/png" href="./media/Noitis Logo - Light.png" />
-    <link rel="apple-touch-icon" href="./media/Noitis Logo - Light.png" />
+    <link rel="icon" type="image/svg+xml" href="./noitis-mark.svg" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="manifest" href="./site.webmanifest" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Noitis" />
-    <meta property="og:title" content="Noitis — Software for problems that should work better." />
-    <meta property="og:description" content="Focused software for real problems that should work better than they do today." />
+    <meta property="og:title" content="Noitis — Software for problems that should work better" />
+    <meta property="og:description" content="Noitis builds focused software for everyday problems in business, technology, personal finance and family life." />
     <meta property="og:url" content="%NOITIS_SITE_URL%" />
     <meta property="og:image" content="%NOITIS_SITE_URL%social-preview.png" />
-    <meta property="og:image:alt" content="Noitis — Software for problems that should work better." />
+    <meta property="og:image:alt" content="Noitis — Software for problems that should work better" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Noitis — Intelligence, engineered." />
-    <meta name="twitter:description" content="Focused software for real problems that should work better than they do today." />
+    <meta name="twitter:title" content="Noitis — Software for problems that should work better" />
+    <meta name="twitter:description" content="Noitis builds focused software for everyday problems in business, technology, personal finance and family life." />
     <meta name="twitter:image" content="%NOITIS_SITE_URL%social-preview.png" />
     <script type="application/ld+json">
       {
@@ -37,10 +37,10 @@
         "email": "chouliarasmatthaios@gmail.com"
       }
     </script>
-    <title>Noitis — Software for problems that should work better.</title>
+    <title>Noitis — Software for problems that should work better</title>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <script type="module" src="/src/entries/home.tsx"></script>
   </body>
 </html>

@@ -11,7 +11,7 @@ Use a focused branch for meaningful work, review the resulting public behavior, 
 - Preserve the approved Noitis identity unless a change explicitly updates the brand.
 - Treat company, product, legal, privacy, and trademark statements as production data.
 - Do not claim planned integrations, pricing, customers, certifications, partnerships, or availability as current facts unless they are verified.
-- Keep `src/productCatalog.ts` and `docs/content/PRODUCT_CATALOG.md` synchronized when product positioning changes.
+- Keep `src/content/productCatalog.ts` and `docs/content/PRODUCT_CATALOG.md` synchronized when product positioning changes.
 - Public product/pricing links must come from deployment configuration; do not hard-code development destinations into public production content.
 - Do not add secrets, customer data, internal endpoints, or internal-only documents.
 - Do not create database/API scaffolding for symmetry; this repository has no operational database or backend.
@@ -50,4 +50,4 @@ Never put secrets in a `VITE_*` variable: frontend variables are public by desig
 - Keep GitHub Pages deployment reproducible and separate from product infrastructure.
 - Update relevant Markdown whenever architecture, scripts, hosting behavior, public claims, or legal/data practices change.
 
-See `docs/engineering/ENGINEERING_STANDARD.md`, `docs/operations/PRODUCTION.md`, and `ROADMAP.md` for the maintained website standards.
+See `docs/engineering/ENGINEERING_STANDARD.md`, `docs/operations/PRODUCTION.md`, and `docs/ROADMAP.md` for the maintained website standards.

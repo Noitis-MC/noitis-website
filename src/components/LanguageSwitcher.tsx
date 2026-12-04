@@ -1,4 +1,4 @@
-import { chromeCopy } from '../i18n/chromeCopy'
+import { chromeCopy } from '../content/chromeCopy'
 import { useLanguage, type NoitisLanguage } from '../i18n/LanguageContext'
 
 const options: { value: NoitisLanguage; short: string; name: string }[] = [

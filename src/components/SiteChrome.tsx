@@ -27,7 +27,7 @@ export function useTheme() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0B1020' : '#F8FBFF')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#07111F' : '#F7F8FB')
   }, [theme])
 
   const toggleTheme = () => {
@@ -87,7 +87,7 @@ export function SiteHeader({ current, theme, onToggleTheme }: { current: PageKey
       <header className="site-header">
         <div className="site-header__inner">
           <a className="brand-link" href="./index.html" aria-label={copy.homeAria} aria-current={current === 'home' ? 'page' : undefined}>
-            <BrandMark compact theme={theme} />
+            <BrandMark compact />
           </a>
 
           <nav id="site-navigation" className={menuOpen ? 'site-nav site-nav--open' : 'site-nav'} aria-label={copy.navAria}>
@@ -134,8 +134,8 @@ export function SiteFooter({ tagline }: { tagline?: string }) {
     <footer className="site-footer">
       <div className="site-footer__inner">
         <div className="site-footer__brand">
-          {/* The footer is always midnight, whatever the page theme. */}
-          <BrandMark theme="dark" />
+          {/* The footer is always navy, whatever the page theme. */}
+          <BrandMark />
           <p>{tagline ?? copy.footerTagline}</p>
         </div>
         <nav className="site-footer__column" aria-label={copy.footerExplore}>

@@ -21,10 +21,15 @@ function contrast(first, second) {
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
 }
 
+// Brand tokens from src/styles/site.css (2026 rebrand).
 const contrastChecks = [
-  ['light accent text', '#1D4ED8', '#FFFFFF', 4.5],
-  ['primary button text', '#FFFFFF', '#2563EB', 4.5],
-  ['dark accent text', '#93C5FD', '#0B1020', 4.5],
+  ['light accent text', '#1A5FD6', '#F7F8FB', 4.5],
+  ['light muted text', '#4A5A75', '#F7F8FB', 4.5],
+  ['primary (coral) button text', '#0B1F3A', '#FF6B4A', 4.5],
+  ['blue button text', '#FFFFFF', '#1A5FD6', 4.5],
+  ['dark accent text', '#8DB8FF', '#07111F', 4.5],
+  ['dark muted text', '#A7B4C8', '#0D1D33', 4.5],
+  ['dark primary (coral) button text', '#0B1F3A', '#FF7A5C', 4.5],
 ]
 
 for (const [name, foreground, background, minimum] of contrastChecks) {

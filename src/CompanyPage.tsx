@@ -43,7 +43,7 @@ export function CompanyPage({ pageSlug }: { pageSlug: CompanyPageSlug }) {
                 return (
                   <li className="directory-item" key={product.slug}>
                     <span className="logo-tile logo-tile--large">
-                      <img className="blend-logo" src={theme === 'dark' ? product.logoDark : product.logoLight} alt="" width="640" height="640" loading="lazy" decoding="async" />
+                      <img src={theme === 'dark' ? product.logoDark : product.logoLight} alt="" width="96" height="96" loading="lazy" decoding="async" />
                     </span>
                     <div className="directory-item__body">
                       <div className="directory-item__meta">

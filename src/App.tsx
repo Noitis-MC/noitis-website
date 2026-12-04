@@ -1,18 +1,75 @@
+import { useRef, useState, type KeyboardEvent } from 'react'
 import { FiArrowRight, FiArrowUpRight, FiMail } from 'react-icons/fi'
 import { SiteLayout } from './components/SiteChrome'
 import { CONTACT_EMAIL, chromeCopy } from './i18n/chromeCopy'
 import { useLanguage } from './i18n/LanguageContext'
-import { replaceName, siteContent } from './i18n/siteContent'
-import { products } from './productCatalog'
+import { fillTemplate, replaceName, siteContent } from './i18n/siteContent'
+import { products, type ProductSlug } from './productCatalog'
 
-import noitisLogoLight from '../media/Noitis Logo - Light.webp'
-import noitisLogoDark from '../media/Noitis Logo - Dark.webp'
+type ProductFilter = 'all' | 'live' | 'development'
+type StoryTab = 'why' | 'how' | 'about'
+
+const storyTabs: StoryTab[] = ['why', 'how', 'about']
+const isLive = (product: (typeof products)[number]) => Boolean(product.publicUrl)
+
+/** Arrow-key, Home and End support for a row of tabs (WAI-ARIA tabs pattern). */
+function useTabKeys<T extends string>(keys: T[], onSelect: (key: T) => void) {
+  const refs = useRef<Record<string, HTMLButtonElement | null>>({})
+  const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>, current: T) => {
+    const index = keys.indexOf(current)
+    let next: number | null = null
+    if (event.key === 'ArrowRight') next = (index + 1) % keys.length
+    else if (event.key === 'ArrowLeft') next = (index - 1 + keys.length) % keys.length
+    else if (event.key === 'Home') next = 0
+    else if (event.key === 'End') next = keys.length - 1
+    if (next === null) return
+    event.preventDefault()
+    onSelect(keys[next])
+    refs.current[keys[next]]?.focus()
+  }
+  return { refs, onKeyDown }
+}
 
 export function App() {
   const { language } = useLanguage()
   const copy = siteContent[language]
   const chrome = chromeCopy[language]
-  const [firstPrinciple, ...principles] = copy.principles.items
+
+  const [filter, setFilter] = useState<ProductFilter>('all')
+  const [selectedSlug, setSelectedSlug] = useState<ProductSlug>(products.find(isLive)?.slug ?? products[0].slug)
+  const [storyTab, setStoryTab] = useState<StoryTab>('why')
+  const [principleIndex, setPrincipleIndex] = useState(0)
+  const storyKeys = useTabKeys(storyTabs, setStoryTab)
+
+  const liveProducts = products.filter(isLive)
+  const developmentProducts = products.filter((product) => !isLive(product))
+  const matchesFilter = (product: (typeof products)[number]) =>
+    filter === 'all' || (filter === 'live' ? isLive(product) : !isLive(product))
+  const visibleProducts = products.filter(matchesFilter)
+  const selected = products.find((product) => product.slug === selectedSlug) ?? products[0]
+  const selectedCopy = copy.productCopy[selected.name]
+  const openLabel = replaceName(chrome.openProduct, '').trim()
+
+  const chooseFilter = (next: ProductFilter) => {
+    setFilter(next)
+    const fits = (product: (typeof products)[number]) =>
+      next === 'all' || (next === 'live' ? isLive(product) : !isLive(product))
+    if (!fits(selected)) setSelectedSlug((products.find(fits) ?? products[0]).slug)
+  }
+
+  const filters: { key: ProductFilter; label: string }[] = [
+    { key: 'all', label: copy.home.filterAll },
+    { key: 'live', label: chrome.statusLive },
+    { key: 'development', label: chrome.statusDevelopment },
+  ]
+
+  const storyLabels: Record<StoryTab, string> = {
+    why: copy.purpose.eyebrow,
+    how: copy.principles.eyebrow,
+    about: copy.hero.meet,
+  }
+
+  const principle = copy.principles.items[principleIndex]
 
   return (
     <SiteLayout current="home" className="home-shell">
@@ -23,85 +80,187 @@ export function App() {
               <p className="eyebrow">{copy.hero.eyebrow}</p>
               <h1>{copy.hero.title}</h1>
               <p className="hero__lead">{copy.hero.lead}</p>
-              <p className="hero__support">{copy.hero.support}</p>
               <div className="actions">
-                <a className="button button--primary" href="./products.html">{copy.hero.discover} <FiArrowRight aria-hidden="true" /></a>
-                <a className="button button--ghost" href="./about.html">{copy.hero.meet}</a>
+                <a className="button button--primary" href="#products">{copy.hero.discover} <FiArrowRight aria-hidden="true" /></a>
+                <a className="button button--ghost" href="./about.html">{copy.hero.meet} <FiArrowRight aria-hidden="true" /></a>
               </div>
             </div>
-            <div className="hero__visual" aria-hidden="true">
-              <img className="blend-logo" src={theme === 'dark' ? noitisLogoDark : noitisLogoLight} alt="" width="640" height="640" decoding="async" fetchPriority="high" />
-            </div>
-          </section>
 
-          <section className="statement" aria-labelledby="purpose-title">
-            <p className="eyebrow">{copy.purpose.eyebrow}</p>
-            <h2 id="purpose-title">{copy.purpose.title}</h2>
-            <p>{copy.purpose.text}</p>
+            <aside className="hero-panel" aria-labelledby="live-title">
+              <div className="hero-panel__head">
+                <h2 id="live-title">{chrome.statusLive}</h2>
+                <span>{fillTemplate(copy.home.liveCount, { live: liveProducts.length, total: products.length })}</span>
+              </div>
+              <ul className="hero-panel__list">
+                {liveProducts.map((product) => (
+                  <li className="hero-panel__item" key={product.slug}>
+                    <span className="logo-tile">
+                      <img src={theme === 'dark' ? product.logoDark : product.logoLight} alt="" width="64" height="64" decoding="async" fetchPriority="high" />
+                    </span>
+                    <span className="hero-panel__text">
+                      <strong>{product.name}</strong>
+                      <span>{copy.productCopy[product.name].category}</span>
+                    </span>
+                    <a className="text-link" href={product.publicUrl} target="_blank" rel="noopener noreferrer" aria-label={replaceName(chrome.openProduct, product.name)}>
+                      {openLabel} <FiArrowUpRight aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              {developmentProducts.length > 0 ? (
+                <p className="hero-panel__note">
+                  {fillTemplate(copy.home.moreInDevelopment, {
+                    count: developmentProducts.length,
+                    names: developmentProducts.map((product) => product.name).join(', '),
+                  })}
+                </p>
+              ) : null}
+            </aside>
           </section>
 
           <section className="section" id="products" aria-labelledby="products-title">
-            <div className="section-heading">
-              <p className="eyebrow">{copy.products.eyebrow}</p>
-              <h2 id="products-title">{copy.products.title}</h2>
-              <p>{copy.products.intro}</p>
+            <div className="section-row">
+              <div className="section-heading">
+                <p className="eyebrow">{copy.products.eyebrow}</p>
+                <h2 id="products-title">{copy.products.title}</h2>
+              </div>
+              <div className="pill-group" role="group" aria-label={copy.home.filterLabel}>
+                {filters.map((option) => (
+                  <button key={option.key} type="button" aria-pressed={filter === option.key} onClick={() => chooseFilter(option.key)}>
+                    {option.label}
+                  </button>
+                ))}
+              </div>
             </div>
-            <ul className="product-grid">
-              {products.map((product) => {
-                const productCopy = copy.productCopy[product.name]
-                const isLive = Boolean(product.publicUrl)
-                return (
-                  <li className="product-card" key={product.slug}>
-                    <div className="product-card__top">
+
+            <div className="explorer">
+              <ul className="product-grid">
+                {visibleProducts.map((product) => {
+                  const productCopy = copy.productCopy[product.name]
+                  const live = isLive(product)
+                  const isSelected = product.slug === selected.slug
+                  return (
+                    <li className={isSelected ? 'product-card is-selected fade-in' : 'product-card fade-in'} key={product.slug}>
+                      <button
+                        className="product-card__select"
+                        type="button"
+                        aria-pressed={isSelected}
+                        aria-controls="product-detail"
+                        aria-label={replaceName(copy.home.selectProduct, product.name)}
+                        onClick={() => setSelectedSlug(product.slug)}
+                      />
                       <span className="logo-tile">
-                        <img className="blend-logo" src={theme === 'dark' ? product.logoDark : product.logoLight} alt="" width="640" height="640" loading="lazy" decoding="async" />
+                        <img src={theme === 'dark' ? product.logoDark : product.logoLight} alt="" width="64" height="64" loading="lazy" decoding="async" />
                       </span>
-                      <span className={isLive ? 'status status--live' : 'status'}>{isLive ? chrome.statusLive : chrome.statusDevelopment}</span>
-                    </div>
-                    <p className="product-card__category">{productCopy.category}</p>
-                    <h3><a className="card-link" href={product.href}>{product.name}</a></h3>
-                    <p>{productCopy.description}</p>
-                    <div className="product-card__footer">
-                      <span className="text-link" aria-hidden="true">{chrome.learnMore} <FiArrowRight /></span>
-                      {product.publicUrl ? (
-                        <a className="text-link text-link--external" href={product.publicUrl} target="_blank" rel="noopener noreferrer">
-                          {replaceName(chrome.openProduct, product.name)} <FiArrowUpRight aria-hidden="true" />
-                        </a>
+                      <h3><a className="card-link" href={product.href}>{product.name}</a></h3>
+                      <p className="product-card__category">{productCopy.category}</p>
+                      {isSelected ? (
+                        <p className="product-card__description fade-in">
+                          {productCopy.description}{' '}
+                          <a className="text-link" href={product.href}>{chrome.learnMore} <FiArrowRight aria-hidden="true" /></a>
+                        </p>
                       ) : null}
+                      <div className="product-card__footer">
+                        <span className={live ? 'status status--live' : 'status'}>{live ? chrome.statusLive : chrome.statusDevelopment}</span>
+                        {product.publicUrl ? (
+                          <a className="text-link text-link--external" href={product.publicUrl} target="_blank" rel="noopener noreferrer" aria-label={replaceName(chrome.openProduct, product.name)}>
+                            {openLabel} <FiArrowUpRight aria-hidden="true" />
+                          </a>
+                        ) : null}
+                      </div>
+                    </li>
+                  )
+                })}
+              </ul>
+
+              <div className="product-detail" id="product-detail" aria-live="polite">
+                <div className="fade-in" key={selected.slug}>
+                  <span className="logo-tile logo-tile--large">
+                    <img src={theme === 'dark' ? selected.logoDark : selected.logoLight} alt="" width="96" height="96" decoding="async" />
+                  </span>
+                  <p className="product-card__category">{selectedCopy.category}</p>
+                  <h3>{selected.name}</h3>
+                  <p className="product-detail__text">{selectedCopy.description}</p>
+                  <div className="actions">
+                    {selected.publicUrl ? (
+                      <a className="button button--blue" href={selected.publicUrl} target="_blank" rel="noopener noreferrer">
+                        {replaceName(chrome.openProduct, selected.name)} <FiArrowUpRight aria-hidden="true" />
+                      </a>
+                    ) : null}
+                    <a className="text-link" href={selected.href}>{chrome.learnMore} <FiArrowRight aria-hidden="true" /></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section className="section" id="about" aria-labelledby="story-title">
+            <h2 id="story-title" className="visually-hidden">{copy.home.storyLabel}</h2>
+            <div className="story-card">
+              <div className="pill-group" role="tablist" aria-label={copy.home.storyLabel}>
+                {storyTabs.map((tab) => (
+                  <button
+                    key={tab}
+                    ref={(element) => { storyKeys.refs.current[tab] = element }}
+                    id={`story-tab-${tab}`}
+                    type="button"
+                    role="tab"
+                    aria-selected={storyTab === tab}
+                    aria-controls={`story-panel-${tab}`}
+                    tabIndex={storyTab === tab ? 0 : -1}
+                    onClick={() => setStoryTab(tab)}
+                    onKeyDown={(event) => storyKeys.onKeyDown(event, tab)}
+                  >
+                    {storyLabels[tab]}
+                  </button>
+                ))}
+              </div>
+
+              <div className="story-panel fade-in" key={storyTab} id={`story-panel-${storyTab}`} role="tabpanel" aria-labelledby={`story-tab-${storyTab}`} tabIndex={0}>
+                {storyTab === 'why' ? (
+                  <div className="split">
+                    <h3 className="story-title">{copy.purpose.title}</h3>
+                    <p className="story-text">{copy.purpose.text}</p>
+                  </div>
+                ) : null}
+
+                {storyTab === 'how' ? (
+                  <div className="split">
+                    <div>
+                      <h3 className="story-title">{copy.principles.title}</h3>
+                      <ol className="stepper">
+                        {copy.principles.items.map((item, index) => (
+                          <li key={item.title}>
+                            <button type="button" aria-pressed={principleIndex === index} aria-controls="principle-detail" onClick={() => setPrincipleIndex(index)}>
+                              <span className="stepper__number" aria-hidden="true">{index + 1}</span>
+                              {item.title}
+                            </button>
+                          </li>
+                        ))}
+                      </ol>
                     </div>
-                  </li>
-                )
-              })}
-            </ul>
-            <a className="text-link" href="./products.html">{copy.products.all} <FiArrowRight aria-hidden="true" /></a>
-          </section>
+                    <div className="principle-detail" id="principle-detail" aria-live="polite">
+                      <div className="fade-in" key={principle.title}>
+                        <p className="eyebrow">{fillTemplate(copy.home.principleLabel, { n: principleIndex + 1 })}</p>
+                        <h4>{principle.title}</h4>
+                        <p>{principle.text}</p>
+                        <a className="text-link" href="./how-we-build.html">{chrome.nav.how} <FiArrowRight aria-hidden="true" /></a>
+                      </div>
+                    </div>
+                  </div>
+                ) : null}
 
-          <section className="section section--tinted" id="principles" aria-labelledby="principles-title">
-            <div className="section-heading">
-              <p className="eyebrow">{copy.principles.eyebrow}</p>
-              <h2 id="principles-title">{copy.principles.title}</h2>
-              <p>{firstPrinciple.text}</p>
-            </div>
-            <ol className="principle-list">
-              {principles.map((principle) => (
-                <li key={principle.title}>
-                  <h3>{principle.title}</h3>
-                  <p>{principle.text}</p>
-                </li>
-              ))}
-            </ol>
-            <a className="text-link" href="./how-we-build.html">{chrome.nav.how} <FiArrowRight aria-hidden="true" /></a>
-          </section>
-
-          <section className="section split" id="about" aria-labelledby="about-title">
-            <div>
-              <p className="eyebrow">{copy.about.eyebrow}</p>
-              <h2 id="about-title">{copy.about.title}</h2>
-            </div>
-            <div className="prose">
-              {copy.about.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-              <p className="muted">{copy.future.text}</p>
-              <a className="text-link" href="./about.html">{copy.hero.meet} <FiArrowRight aria-hidden="true" /></a>
+                {storyTab === 'about' ? (
+                  <div className="split">
+                    <h3 className="story-title">{copy.about.title}</h3>
+                    <div className="prose">
+                      {copy.about.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                      <p className="muted">{copy.future.text}</p>
+                      <a className="text-link" href="./about.html">{copy.hero.meet} <FiArrowRight aria-hidden="true" /></a>
+                    </div>
+                  </div>
+                ) : null}
+              </div>
             </div>
           </section>
 

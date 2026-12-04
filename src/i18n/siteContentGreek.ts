@@ -72,4 +72,13 @@ export const greekSiteContent: SiteCopy = {
   future: {
     text: 'Η Noitis και τα προϊόντα της βρίσκονται ακόμη σε ανάπτυξη. Δείχνουμε τι λειτουργεί ήδη, πάνω σε τι δουλεύουμε και προς τα πού θέλουμε να πάει κάθε προϊόν, χωρίς να παρουσιάζουμε την ημιτελή δουλειά ως τελειωμένη.',
   },
+  home: {
+    liveCount: '{live} από {total} προϊόντα',
+    moreInDevelopment: '{count} ακόμη υπό ανάπτυξη: {names}',
+    filterLabel: 'Φιλτράρισμα προϊόντων',
+    filterAll: 'Όλα',
+    selectProduct: 'Εμφάνιση λεπτομερειών για {name}',
+    storyLabel: 'Γνωρίστε τη Noitis',
+    principleLabel: 'Αρχή {n}',
+  },
 }

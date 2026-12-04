@@ -50,6 +50,15 @@ export type SiteCopy = {
   future: {
     text: string
   }
+  home: {
+    liveCount: string
+    moreInDevelopment: string
+    filterLabel: string
+    filterAll: string
+    selectProduct: string
+    storyLabel: string
+    principleLabel: string
+  }
 }
 
 const english: SiteCopy = {
@@ -124,6 +133,15 @@ const english: SiteCopy = {
   future: {
     text: 'Noitis and its products are still being developed. We show what already works, what is being worked on, and where we want each product to go without pretending unfinished work is finished.',
   },
+  home: {
+    liveCount: '{live} of {total} products',
+    moreInDevelopment: '{count} more in development: {names}',
+    filterLabel: 'Filter products',
+    filterAll: 'All',
+    selectProduct: 'Show details for {name}',
+    storyLabel: 'Get to know Noitis',
+    principleLabel: 'Principle {n}',
+  },
 }
 
 export const siteContent: Record<NoitisLanguage, SiteCopy> = {
@@ -133,4 +151,9 @@ export const siteContent: Record<NoitisLanguage, SiteCopy> = {
 
 export function replaceName(template: string, name: string) {
   return template.replace('{name}', name)
+}
+
+/** Fill every {key} placeholder in a localized template. */
+export function fillTemplate(template: string, values: Record<string, string | number>) {
+  return template.replace(/\{(\w+)\}/g, (match, key: string) => (key in values ? String(values[key]) : match))
 }

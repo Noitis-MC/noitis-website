@@ -51,7 +51,7 @@ function ProductLanding({ product }: { product: (typeof products)[number] }) {
               </div>
             </div>
             <div className="product-hero__visual" aria-hidden="true">
-              <img className="blend-logo" src={theme === 'dark' ? product.logoDark : product.logoLight} alt="" width="640" height="640" decoding="async" fetchPriority="high" />
+              <img src={theme === 'dark' ? product.logoDark : product.logoLight} alt="" width="96" height="96" decoding="async" fetchPriority="high" />
             </div>
           </section>
 

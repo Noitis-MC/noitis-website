@@ -15,7 +15,7 @@ The Noitis website remains intentionally small. Current React ownership is:
 - entry files (`main.tsx`, `company.tsx`, `product.tsx`, `privacy.tsx`, `terms.tsx`, `trademark.tsx`);
 - `styles.css` imports `styles/site.css` (design tokens, base, header/footer, shared components), `styles/pages.css` (page layouts) and `styles/quality.css` (reduced motion, forced colours, print).
 
-Brand colours are defined once as tokens at the top of `styles/site.css`. Logos are optimized WebP files; their solid backgrounds are blended into the page surface with the `.blend-logo` class. Each HTML entry applies the saved theme in a tiny inline script before first paint.
+Brand colours (navy, blue, violet, coral on white and light grey) are defined once as tokens at the top of `styles/site.css`, with a navy dark theme. The Noitis eye is drawn inline by `NoitisMark` in `BrandMark.tsx` so it follows the theme; product marks are SVG files in `media/brand/` with `-light` and `-dark` variants. The home page keeps content short by revealing products, principles and company story in place (filters, tabs and a details panel) with short fades that respect reduced-motion settings. Each HTML entry applies the saved theme in a tiny inline script before first paint.
 
 Do not split every section into components merely to mirror larger Noitis applications.
 
